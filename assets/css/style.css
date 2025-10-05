@@ -1,0 +1,253 @@
+/* Estilos Gerais */
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.avatar-circle {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    background-color: #0d6efd;
+    color: white;
+    text-align: center;
+    line-height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* Card de Estatísticas */
+.stat-card {
+    border-left: 4px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.stat-card.receita {
+    border-color: #28a745;
+}
+
+.stat-card.despesa {
+    border-color: #dc3545;
+}
+
+.stat-card.saldo {
+    border-color: #0d6efd;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+/* Ajustes para modais (substitui estilos antigos de offcanvas) */
+.modal-dialog {
+    max-width: 800px;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-header {
+    padding: 1rem 1.5rem;
+}
+
+@media (max-width: 576px) {
+    .modal-dialog {
+        max-width: 100%;
+        margin: 0.5rem;
+    }
+    .modal-body {
+        padding: 1rem;
+    }
+    .modal-header {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Tabela de Contas */
+.table-hover tbody tr:hover {
+    background-color: rgba(0,0,0,0.03);
+    cursor: pointer;
+}
+
+.badge-categoria {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Botões de Ação */
+.btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Página de Login/Cadastro */
+.auth-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    animation: gradientBG 15s ease infinite;
+    background-size: 400% 400%;
+}
+
+.auth-card {
+    width: 100%;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.5s ease-out;
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.auth-card .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 2rem;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    background: linear-gradient(to top, rgba(255,255,255,0.1), transparent);
+}
+
+.auth-card .card-header h3 {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.auth-card .card-body {
+    padding: 2.5rem 2rem;
+}
+
+.auth-card .form-control {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s;
+}
+
+.auth-card .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+    border-color: #667eea;
+}
+
+.auth-card .input-group-text {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    background-color: #f8f9fa;
+}
+
+.auth-card .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.auth-card .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-card .card-header {
+        padding: 1.5rem;
+    }
+    .auth-card .card-body {
+        padding: 1.5rem;
+    }
+}
+
+/* Filtros de Relatório */
+.filtro-periodo {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Impressão */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background-color: white;
+    }
+    
+    .container {
+        max-width: 100%;
+    }
+}
+
+/* Cor das Categorias */
+.color-preview {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    border: 2px solid #dee2e6;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Loading Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Toast Customizado */
+.toast-container {
+    z-index: 9999;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .stat-card .stat-icon {
+        font-size: 2rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn-action {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+    }
+}
